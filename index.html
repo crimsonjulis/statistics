@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Rose from Karnataka to Gujarat</title>
+    <style>
+        :root {
+            --rose-deep: #8a1212; 
+            --rose-rich: #c72c2c;
+            --rose-bright: #ff4d4d;
+            --rose-glow: #ffadad;
+            --stem-color: #2d5a27;
+            --bg-gradient: linear-gradient(135deg, #fff0f3 0%, #ffe4e1 100%);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-gradient);
+            font-family: 'Georgia', serif;
+        }
+
+        /* --- Background Animation --- */
+        #petals-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        /* --- The Cheesy Hint --- */
+        #hint {
+            position: absolute;
+            top: -60px;
+            width: 250px;
+            color: #8a1212;
+            font-style: italic;
+            font-size: 0.95rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 10px 15px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            animation: pulse-hint 2s infinite ease-in-out;
+            z-index: 20;
+            backdrop-filter: blur(5px);
+            transition: opacity 0.8s ease;
+        }
+
+        @keyframes pulse-hint {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.8; }
+            50% { transform: translateY(-8px) scale(1.02); opacity: 1; }
+        }
+
+        /* --- The Rose Assembly --- */
+        .flower {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            filter: drop-shadow(0 0 20px rgba(199, 44, 44, 0.3));
+        }
+
+        .rose-head {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.5s ease;
+        }
+
+        .core {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: radial-gradient(circle at center, var(--rose-glow), var(--rose-rich));
+            border-radius: 50%;
+            z-index: 10;
+            bottom: 30px;
+            box-shadow: 0 0 15px var(--rose-bright);
+            animation: pulse-glow 2s infinite alternate ease-in-out;
+        }
+
+        .petal {
+            position: absolute;
+            bottom: 20px;
+            background: radial-gradient(circle at 30% 70%, var(--rose-bright), var(--rose-rich), var(--rose-deep));
+            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+            transform-origin: bottom center;
+            transition: all 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.2), 0 5px 15px rgba(0,0,0,0.1);
+            opacity: 0.95;
+        }
+
+        /* Petal Layering Logic */
+        .layer-inner { width: 40px; height: 60px; z-index: 8; bottom: 25px;}
+        .p1 { transform: rotate(-15deg) scale(0.8); }
+        .p2 { transform: rotate(15deg) scale(0.8); }
+        .p3 { transform: rotate(0deg) scale(0.9); z-index: 9; }
+
+        .layer-mid { width: 55px; height: 75px; z-index: 6; bottom: 22px; }
+        .p4 { transform: rotate(-45deg) scale(0.7); }
+        .p5 { transform: rotate(45deg) scale(0.7); }
+        .p6 { transform: rotate(-80deg) scale(0.6); }
+        .p7 { transform: rotate(80deg) scale(0.6); }
+
+        .layer-outer { width: 70px; height: 90px; z-index: 4; }
+        .p8 { transform: rotate(-120deg) scale(0.5); }
+        .p9 { transform: rotate(120deg) scale(0.5); }
+        .p10 { transform: rotate(180deg) scale(0.5); bottom: 15px;}
+
+        /* --- Bloom Animation --- */
+        .blooming .p1 { transform: rotate(-25deg) translate(-5px, -5px) scale(1); }
+        .blooming .p2 { transform: rotate(25deg) translate(5px, -5px) scale(1); }
+        .blooming .p3 { transform: translateY(-10px) scale(1.1); }
+        .blooming .p4 { transform: rotate(-60deg) translate(-15px, -10px) scale(1.05); }
+        .blooming .p5 { transform: rotate(60deg) translate(15px, -10px) scale(1.05); }
+        .blooming .p6 { transform: rotate(-100deg) translate(-20px, 5px) scale(1); }
+        .blooming .p7 { transform: rotate(100deg) translate(20px, 5px) scale(1); }
+        .blooming .p8 { transform: rotate(-140deg) translate(-25px, 15px) scale(1.1); }
+        .blooming .p9 { transform: rotate(140deg) translate(25px, 15px) scale(1.1); }
+        .blooming .p10 { transform: rotate(180deg) translateY(20px) scale(1.1); }
+
+        /* --- Stem & Leaves --- */
+        .stem {
+            width: 8px;
+            height: 220px;
+            background: linear-gradient(to right, #1a3b16, var(--stem-color), #1a3b16);
+            border-radius: 4px;
+            margin-top: -25px; 
+            position: relative;
+            z-index: 1;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 50px; height: 25px;
+            background: linear-gradient(to bottom right, var(--stem-color), #1a3b16);
+            border-radius: 0 50% 0 50%;
+            top: 60px; left: -45px;
+            transform: rotate(-10deg);
+        }
+        .leaf.right { left: auto; right: -45px; top: 100px; transform: rotate(190deg) scaleX(-1); }
+
+        /* --- Message Box --- */
+        #message {
+            margin-top: 30px; text-align: center; opacity: 0;
+            transform: translateY(20px); transition: all 1.5s ease 0.5s;
+            color: #8a1212; background: rgba(255, 255, 255, 0.4);
+            padding: 25px; border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.5);
+            max-width: 80%;
+        }
+        .show-msg #message { opacity: 1; transform: translateY(0); }
+        .show-msg #hint { opacity: 0; pointer-events: none; }
+
+        /* Animation Keyframes */
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px var(--rose-bright); opacity: 0.8; }
+            100% { box-shadow: 0 0 25px var(--rose-glow); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="petals-container"></div>
+
+    <div class="container" onclick="bloom()">
+        <div id="hint">1340km away, but only <strong>YOUR</strong> touch can make it <em>"BLOOM"</em>...</div>
+        
+        <div class="flower">
+            <div class="rose-head" id="rose">
+                <div class="core"></div>
+                <div class="petal layer-inner p3"></div>
+                <div class="petal layer-inner p1"></div>
+                <div class="petal layer-inner p2"></div>
+                <div class="petal layer-mid p4"></div>
+                <div class="petal layer-mid p5"></div>
+                <div class="petal layer-mid p6"></div>
+                <div class="petal layer-mid p7"></div>
+                <div class="petal layer-outer p8"></div>
+                <div class="petal layer-outer p9"></div>
+                <div class="petal layer-outer p10"></div>
+            </div>
+            <div class="stem">
+                <div class="leaf"></div>
+                <div class="leaf right"></div>
+            </div>
+        </div>
+
+        <div id="message">
+            <h1>Happy Rose Day! 🌹</h1>
+            <p>"They say roses wilt in a week, so I wrote this code to make sure yours stays perfect forever... Just like <strong>US</strong>."</p>
+            <p>"If I could, I’d turn every falling petal on this screen into a real one and lay them at your feet.<br> Happy Rose Day to my dearest sweetest BESTUUU !!!"</p>
+            <p style="font-size: 0.8rem; color: #c72c2c; margin-top: 15px;">Sending lots n lotsss of loveee and misss u tonnss !!! ✨ Thankuuu for always being there with me !</p>
+        </div>
+    </div>
+
+    <audio id="rose-song" loop>
+    <source src="perfect.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function bloom() {
+        const container = document.querySelector('.container');
+        const song = document.getElementById('rose-song'); // Select the audio
+
+        // Check if already blooming to prevent glitching
+        if (!container.classList.contains('blooming')) {
+            container.classList.add('blooming'); // This triggers the animation
+            container.classList.add('show-msg'); // This shows the text
+
+            // --- AUDIO PART ---
+            if (song) {
+                song.volume = 0.5; // Set volume (0.5 is 50%)
+                song.play().catch(error => {
+                    console.log("Audio play failed (user didn't interact enough):", error);
+                });
+            }
+        }
+    }
+
+    function createPetal() {
+        const container = document.getElementById('petals-container');
+        const petal = document.createElement('div');
+
+        // 1. Randomize Size & Position
+        const size = Math.random() * 20 + 10;
+        const left = Math.random() * 100;
+
+        // 2. Randomize Timing
+        const duration = Math.random() * 5 + 6;
+        const delay = Math.random() * 5;
+
+        // 3. Randomize Color Palette
+        const colors = ['#680000', '#c72c2c', '#ff4d4d', '#ffadad'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+        // 4. Randomize Shape
+        const shape = `${Math.random() * 50 + 20}% 0 ${Math.random() * 50 + 20}% 50%`;
+
+        petal.style.cssText = `
+            position: absolute;
+            left: ${left}%;
+            width: ${size}px;
+            height: ${size * 1.3}px;
+            background: radial-gradient(circle at 30% 30%, #fff5f5, ${randomColor});
+            border-radius: ${shape};
+            opacity: 0;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            filter: blur(${Math.random() * 1.5}px);
+            animation: fall ${duration}s linear ${delay}s infinite;
+            z-index: ${Math.random() > 0.5 ? 0 : 20};
+        `;
+
+        container.appendChild(petal);
+    }
+        for (let i = 0; i < 30; i++) createPetal();
+    </script>
+</body>
+</html>
